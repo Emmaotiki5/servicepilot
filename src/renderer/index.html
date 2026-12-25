@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self';" />
+  <title>ServicePilot</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="titlebar">
+    <div class="brand"><div class="brand-icon">SP</div><span class="brand-name">ServicePilot</span><span class="brand-sub">Windows Services</span></div>
+  </header>
+  <main class="main">
+    <section class="stats-grid">
+      <div class="stat-card"><span>Total Services</span><strong id="stTotal">—</strong></div>
+      <div class="stat-card"><span>Running</span><strong class="green" id="stRun">—</strong></div>
+      <div class="stat-card"><span>Stopped</span><strong class="red" id="stStop">—</strong></div>
+      <div class="stat-card"><span>Automatic</span><strong class="blue" id="stAuto">—</strong></div>
+    </section>
+    <section class="toolbar">
+      <input id="searchInput" class="search" type="text" placeholder="Search service name or display name…" />
+      <div class="pills" id="filterPills">
+        <button class="pill active" data-f="all">All</button>
+        <button class="pill" data-f="Running">Running</button>
+        <button class="pill" data-f="Stopped">Stopped</button>
+        <button class="pill" data-f="Automatic">Automatic</button>
+      </div>
+      <button class="btn btn-primary" id="refreshBtn">Refresh</button>
+    </section>
+    <div class="table-card">
+      <table>
+        <thead><tr><th>Display Name</th><th>Service Name</th><th>Status</th><th>Startup</th><th class="right">Actions</th></tr></thead>
+        <tbody id="tbody"><tr><td colspan="5" class="empty">Loading services…</td></tr></tbody>
+      </table>
+    </div>
+  </main>
+  <div class="toast-stack" id="toastStack"></div>
+  <script src="app.js"></script>
+</body>
+</html>

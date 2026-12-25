@@ -1,0 +1,10 @@
+{
+  "name": "servicepilot",
+  "version": "1.0.0",
+  "description": "Dark Fluent Windows Services manager for inspecting, filtering, and controlling system services",
+  "main": "src/main/main.js",
+  "scripts": { "start": "electron ." },
+  "keywords": ["windows", "services", "sysadmin", "electron"],
+  "license": "MIT",
+  "devDependencies": { "electron": "^35.0.0" }
+}
